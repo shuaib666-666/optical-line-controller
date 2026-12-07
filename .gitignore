@@ -1,0 +1,31 @@
+# Build artifacts
+build/
+x64/
+Debug/
+Release/
+mfc_ui/OpticalLineHost/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.res
+*.tlog
+*.lastbuildstate
+*.iobj
+*.ipdb
+*.idb
+*.log
+aoi_yield.csv*
+test_aoi_yield.csv*
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
