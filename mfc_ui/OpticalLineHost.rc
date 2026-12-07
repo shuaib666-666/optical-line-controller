@@ -1,0 +1,26 @@
+#include "resource.h"
+#include <afxres.h>
+
+IDD_MAIN_DIALOG DIALOGEX 0, 0, 420, 290
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Optical Line Controller - MFC Industrial Host"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Host IP:", IDC_STATIC, 12, 14, 34, 10
+    EDITTEXT        IDC_EDIT_HOST, 48, 12, 85, 14, ES_AUTOHSCROLL
+    LTEXT           "Port:", IDC_STATIC, 140, 14, 22, 10
+    EDITTEXT        IDC_EDIT_PORT, 164, 12, 42, 14, ES_AUTOHSCROLL | ES_NUMBER
+    PUSHBUTTON      "Connect", IDC_BTN_CONNECT, 214, 11, 55, 16
+    PUSHBUTTON      "Disconnect", IDC_BTN_DISCONNECT, 274, 11, 55, 16
+    PUSHBUTTON      "E-STOP", IDC_BTN_ESTOP, 342, 11, 66, 16
+
+    LTEXT           "State: Disconnected", IDC_STATIC_STATE, 12, 34, 396, 12
+    LTEXT           "Parser Stats: OK=0 | Garbage=0 | Oversized=0 | BadCRC=0", IDC_STATIC_STATS, 12, 48, 396, 12
+
+    LTEXT           "Axis Move:", IDC_STATIC, 12, 68, 42, 10
+    EDITTEXT        IDC_EDIT_CMD, 56, 66, 200, 14, ES_AUTOHSCROLL
+    PUSHBUTTON      "Send Move", IDC_BTN_SEND_MOVE, 262, 65, 65, 16
+    PUSHBUTTON      "Trigger AOI", IDC_BTN_TRIGGER_CAM, 333, 65, 75, 16
+
+    LISTBOX         IDC_LIST_LOG, 12, 88, 396, 190, LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+END
