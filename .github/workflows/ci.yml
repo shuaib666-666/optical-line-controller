@@ -1,0 +1,64 @@
+name: Industrial Core CI & Security Verification
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  cpp-core-windows:
+    name: C++17 Core Build & Unit Tests (Windows MSVC)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S core -B core/build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Core & Tests
+        run: cmake --build core/build --config Release
+
+      - name: Run C++ Protocol & Security Tests
+        run: ctest --test-dir core/build -C Release --output-on-failure
+
+  python-security-and-soak:
+    name: Python Security Fuzzer & Soak Benchmark
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Run Security & Protocol Fuzzer Suite
+        run: python python_sim/security_fuzzer.py
+
+      - name: Run Short Soak Stress Benchmark
+        run: python python_sim/soak_benchmark.py --duration 3 --clients 6 --report build_soak_report.md
+
+      - name: Upload Soak Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: soak-benchmark-report
+          path: build_soak_report.md
+
+  cppcheck-static-analysis:
+    name: Static Analysis (cppcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install cppcheck
+        run: sudo apt-get update && sudo apt-get install -y cppcheck
+
+      - name: Run cppcheck on C++ Core
+        run: |
+          cppcheck --enable=warning,performance,portability \
+                   --std=c++17 \
+                   --inline-suppr \
+                   --error-exitcode=1 \
+                   -I core/include \
+                   core/src/protocol.cpp \
+                   core/src/command_validator.cpp
