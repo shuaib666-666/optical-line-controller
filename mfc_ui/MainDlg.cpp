@@ -145,7 +145,7 @@ LRESULT CMainDlg::OnDeviceEvent(WPARAM, LPARAM) {
                 switch (ev.state) {
                     case olc::ConnectionState::kDisconnected: state_str += _T("Disconnected"); break;
                     case olc::ConnectionState::kConnecting: state_str += _T("Connecting..."); break;
-                    case olc::ConnectionState::kAuthenticated: state_str += _T("Connected & Authenticated"); break;
+                    case olc::ConnectionState::kAuthenticated: state_str += _T("Connected && Authenticated"); break;
                     case olc::ConnectionState::kFaulted: state_str += _T("Faulted"); break;
                 }
                 SetDlgItemText(IDC_STATIC_STATE, state_str);

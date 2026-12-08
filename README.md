@@ -8,6 +8,12 @@
 
 一个面向精密制造 / 光学组装产线的开源 Demo，展示 **C++ / MFC Windows 上位机工程实现**、**Python 虚拟产线与安全模糊测试平台**，以及 **AI 辅助编码 + 人工 Code Review + 安全性验证** 的完整工程闭环。
 
+## 实机联调效果
+
+下图为 Windows MFC 上位机连接 Python 虚拟产线 PLC（开启 `--fault-mode corrupt` 畸形/超长包故障注入模式）的实机运行效果——在持续注入 144 字节噪声与 16 个恶意超长伪造帧的工况下，上位机保持零崩溃，正常完成 Token 鉴权、心跳保活与 3 次 AOI 检测（良率 `3/3 (100.0%)`）：
+
+![MFC Industrial Host Live Demo](docs/images/mfc_host_demo.jpg)
+
 ## 项目架构
 
 ```text
