@@ -1,5 +1,11 @@
 # Optical Line Controller (精密光学产线多工位上位机与安全验证平台)
 
+[![Industrial Core CI & Security Verification](https://github.com/shuaib666-666/optical-line-controller/actions/workflows/ci.yml/badge.svg)](https://github.com/shuaib666-666/optical-line-controller/actions/workflows/ci.yml)
+![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)
+![MFC](https://img.shields.io/badge/UI-Windows%20MFC-0078D6.svg)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 一个面向精密制造 / 光学组装产线的开源 Demo，展示 **C++ / MFC Windows 上位机工程实现**、**Python 虚拟产线与安全模糊测试平台**，以及 **AI 辅助编码 + 人工 Code Review + 安全性验证** 的完整工程闭环。
 
 ## 项目架构
